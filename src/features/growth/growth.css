@@ -1,0 +1,594 @@
+.growth-journal,
+.mobile-growth {
+  --journal-ink: #edf0dc;
+  --journal-muted: #bec9ac;
+  --journal-line: #61745d;
+  --journal-warm: #dbc88f;
+  --journal-gutter: clamp(17px, 2.2vw, 28px);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3c523d;
+  border-radius: 3px;
+  color: var(--journal-ink);
+  background: radial-gradient(ellipse at 48% 42%, #354d37 0%, #2c4232 56%, #263b2d 100%);
+}
+
+[data-theme='dark'] :is(.growth-journal, .mobile-growth) {
+  border-color: #50644e;
+  background: radial-gradient(ellipse at 48% 42%, #304831 0%, #263a2c 60%, #22342a 100%);
+}
+
+.growth-journal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-inline: var(--journal-gutter);
+  padding-block: 16px 12px;
+  border-bottom: 1px solid var(--journal-line);
+}
+
+.growth-journal__header h2,
+.growth-journal__figure,
+.growth-journal__eyebrow,
+.growth-journal__count {
+  margin: 0;
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, monospace);
+  color: var(--journal-muted);
+  text-transform: uppercase;
+}
+
+.growth-journal__header h2 {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+  color: var(--journal-ink);
+}
+
+.growth-journal__figure,
+.growth-journal__eyebrow,
+.growth-journal__count {
+  font-size: 0.66rem;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+}
+
+.growth-journal__figure {
+  white-space: nowrap;
+}
+
+.growth-journal__eyebrow {
+  color: var(--journal-species);
+}
+
+.growth-journal__plate {
+  position: relative;
+  padding: 3px 4px 1px;
+}
+
+.botanical-plant {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 385px;
+  margin-inline: auto;
+}
+
+.botanical-plant--journal {
+  max-height: 319px;
+}
+
+.botanical-plant--specimen {
+  height: 100%;
+  max-height: none;
+}
+
+.plant-grid {
+  stroke: #b7c19a;
+  opacity: 0.29;
+  stroke-width: 0.72px;
+}
+
+.plant-annotation,
+.plant-scale {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, monospace);
+  font-size: 8.5px;
+  letter-spacing: 1.55px;
+}
+
+.plant-annotation path,
+.plant-scale path {
+  fill: none;
+  stroke: #aab694;
+  stroke-width: 0.65px;
+  opacity: 0.6;
+}
+
+.plant-annotation text,
+.plant-scale text,
+.plant-annotation circle {
+  fill: #c1ccad;
+}
+
+.plant-layer {
+  opacity: 0;
+  transition:
+    opacity 550ms ease,
+    transform 800ms cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+.plant-layer.is-visible {
+  opacity: 1;
+}
+
+.plant-layer--seed {
+  transform: scale(0.94);
+  transform-origin: 207px 169px;
+}
+
+.plant-layer--flower,
+.plant-layer--bud {
+  transform-origin: 218px 81px;
+  transform: scale(0.65) rotate(-5deg);
+}
+
+.plant-layer--flower {
+  transition-duration: 650ms, 950ms;
+}
+
+[data-species='lavender'] :is(.plant-layer--flower, .plant-layer--bud) {
+  transform-origin: 210px 118px;
+}
+
+[data-species='calendula'] :is(.plant-layer--flower, .plant-layer--bud) {
+  transform-origin: 221px 98px;
+}
+
+.plant-layer--seed.is-visible,
+.plant-layer--flower.is-visible,
+.plant-layer--bud.is-visible {
+  transform: none;
+}
+
+.plant-petal-ring {
+  transform: scale(0.48) rotate(-12deg);
+  transition: transform 750ms cubic-bezier(0.24, 0.62, 0.3, 1);
+}
+
+.plant-layer.is-visible .plant-petal-ring {
+  transform: none;
+}
+
+.plant-layer.is-visible .plant-petal-ring--outer {
+  transition-delay: 80ms;
+}
+
+.plant-layer.is-visible .plant-petal-ring--inner {
+  transition-delay: 155ms;
+}
+
+.lavender-corollas {
+  opacity: 0;
+  transform: scale(0.7);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition:
+    opacity 480ms ease,
+    transform 640ms var(--ease, ease-out);
+}
+
+.plant-layer.is-visible .lavender-corollas {
+  opacity: 1;
+  transform: none;
+  transition-delay: 190ms;
+}
+
+.plant-stem {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 800ms cubic-bezier(0.24, 0.55, 0.38, 1);
+}
+
+.plant-layer.is-visible .plant-stem {
+  stroke-dashoffset: 0;
+}
+
+.plant-roots,
+.plant-foliage {
+  transform: scale(0.8);
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    transform 690ms cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+.plant-roots {
+  transform-origin: 204px 305px;
+}
+
+.plant-foliage--base {
+  transform-origin: 202px 249px;
+}
+
+.plant-foliage--middle {
+  transform-origin: 223px 150px;
+}
+
+.plant-layer.is-visible :is(.plant-roots, .plant-foliage) {
+  transform: none;
+  opacity: 1;
+}
+
+.plant-layer.is-visible .plant-foliage {
+  transition-delay: 150ms;
+}
+
+.growth-journal__footer {
+  margin-inline: var(--journal-gutter);
+  padding-block: 11px 13px;
+  border-top: 1px solid var(--journal-line);
+}
+
+.growth-journal__status {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.growth-journal__name {
+  margin: 2px 0 1px;
+  font: 500 clamp(2rem, 3.28vw, 3.05rem) / 0.98
+    var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  letter-spacing: -0.035em;
+}
+
+.growth-journal__note {
+  margin: 5px 0 0;
+  color: var(--journal-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.growth-journal__number {
+  margin-top: 12px;
+  font: 400 clamp(1.38rem, 3.34vw, 2.65rem) / 1
+    var(--font-mono, 'SFMono-Regular', Consolas, monospace);
+  letter-spacing: -0.09em;
+  color: var(--journal-warm);
+  white-space: nowrap;
+  animation: plant-number-appear 270ms ease both;
+}
+
+.growth-journal__number span {
+  margin-left: 0.14em;
+  font-size: 0.55em;
+  vertical-align: 0.38em;
+}
+
+.garden-meter {
+  position: relative;
+  overflow: hidden;
+  height: 3px;
+  margin-top: 13px;
+  background: #61775a;
+}
+
+.garden-meter__fill {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  background: var(--journal-warm);
+  transition: width 420ms ease;
+}
+
+.garden-meter__ticks {
+  position: absolute;
+  inset: 0 0 0 25%;
+  display: flex;
+  justify-content: space-between;
+  width: 50%;
+}
+
+.garden-meter__ticks i {
+  width: 1px;
+  background: #304233;
+}
+
+.garden-meter__pulse {
+  position: absolute;
+  inset: 0;
+  max-width: 64px;
+  margin-left: auto;
+  background: #fff2ca;
+  animation: growth-meter-pulse 650ms var(--ease, ease-out) both;
+}
+
+.growth-journal__count {
+  margin-top: 8px;
+}
+
+.growth-scale {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  margin: 11px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px solid var(--journal-line);
+  list-style: none;
+}
+
+.growth-scale li {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  padding: 0 1px 5px;
+  color: #b0bfaa;
+  font-size: clamp(0.61rem, 0.79vw, 0.72rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.growth-scale svg {
+  width: 25px;
+  height: 25px;
+}
+
+.growth-scale li[data-step-state='past'] {
+  color: #e0ead3;
+}
+
+.growth-scale li[aria-current='step'] {
+  border-bottom: 1px solid var(--journal-warm);
+  color: var(--journal-warm);
+  font-weight: 600;
+}
+
+.growth-journal__archive {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 11px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--journal-line);
+  animation: plant-number-appear 230ms var(--ease, ease-out) both;
+}
+
+.growth-journal__archive p {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--journal-ink);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.growth-archive-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 13px 7px 10px;
+  border: 1px solid #dfcf99;
+  border-radius: 2px;
+  background: #dec88f;
+  color: #27392a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color var(--duration, 220ms) var(--ease, ease),
+    color var(--duration, 220ms) var(--ease, ease);
+}
+
+.growth-archive-button:hover {
+  background: #f0dfab;
+}
+
+.growth-archive-button:focus-visible {
+  outline: 2px solid #f4e3ac;
+  outline-offset: 3px;
+}
+
+.growth-archive-button svg {
+  flex: none;
+}
+
+.growth-pollen {
+  position: absolute;
+  top: 24%;
+  left: 52.3%;
+  pointer-events: none;
+}
+
+.growth-pollen i {
+  --pollen-x: -57px;
+  --pollen-y: -7px;
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe4a0;
+  animation: growth-pollen-lift 950ms cubic-bezier(0.25, 0.4, 0.3, 1) 290ms both;
+}
+
+.growth-pollen i:nth-child(2) {
+  --pollen-x: -34px;
+  --pollen-y: -34px;
+  width: 2px;
+  height: 2px;
+  animation-delay: 340ms;
+}
+.growth-pollen i:nth-child(3) {
+  --pollen-x: -13px;
+  --pollen-y: -45px;
+  animation-delay: 410ms;
+}
+.growth-pollen i:nth-child(4) {
+  --pollen-x: 31px;
+  --pollen-y: -31px;
+  width: 2px;
+  height: 2px;
+  animation-delay: 340ms;
+}
+.growth-pollen i:nth-child(5) {
+  --pollen-x: 56px;
+  --pollen-y: -19px;
+  animation-delay: 370ms;
+}
+.growth-pollen i:nth-child(6) {
+  --pollen-x: 48px;
+  --pollen-y: -6px;
+  width: 2px;
+  height: 2px;
+  animation-delay: 460ms;
+}
+
+.mobile-growth {
+  padding: 8px 13px 12px;
+}
+
+.mobile-growth__open {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 53px;
+  grid-template-columns: 35px minmax(0, 1fr) max-content 13px;
+  align-items: center;
+  gap: 7px;
+  padding: 1px 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.mobile-growth__open:focus-visible {
+  outline-color: #e9cb8d;
+}
+
+.mobile-growth__icon {
+  justify-self: center;
+  color: var(--journal-species);
+}
+
+.mobile-growth__stage,
+.mobile-growth__stats {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--journal-muted);
+  font-size: 0.64rem;
+  line-height: 1.2;
+}
+
+.mobile-growth__stage strong {
+  color: var(--journal-ink);
+  font: 500 1.57rem/0.93 var(--font-serif, Georgia, serif);
+}
+
+.mobile-growth__stats {
+  gap: 2px;
+  text-align: right;
+}
+
+.mobile-growth__stats strong {
+  color: var(--journal-warm);
+  font: 500 1.16rem/1 var(--font-mono, Consolas, monospace);
+  letter-spacing: -0.07em;
+}
+
+.mobile-growth__arrow {
+  color: var(--journal-muted);
+}
+
+.mobile-growth .garden-meter {
+  margin-top: 1px;
+}
+
+.mobile-growth__archive {
+  margin-top: 10px;
+}
+
+.mobile-growth__archive .growth-archive-button {
+  width: 100%;
+}
+
+.growth-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@keyframes plant-number-appear {
+  from {
+    opacity: 0.6;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes growth-meter-pulse {
+  from {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.74;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes growth-pollen-lift {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  36% {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--pollen-x), var(--pollen-y)) scale(0.75);
+  }
+}
+
+@media (max-width: 24.5rem) {
+  .growth-journal__archive {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .growth-journal__archive p {
+    max-width: none;
+    font-size: 0.73rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.growth-journal, .mobile-growth, .botanical-plant) * {
+    transition: none;
+    animation: none;
+  }
+
+  .growth-pollen,
+  .garden-meter__pulse {
+    display: none;
+  }
+}

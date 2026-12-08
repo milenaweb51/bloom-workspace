@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f2e9" />
+    <meta
+      name="description"
+      content="BLOOM. — личное пространство для задач и маленьких шагов. Отмечайте сделанное и наблюдайте, как растёт ваше растение."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BLOOM. — Личное пространство для задач" />
+    <meta property="og:description" content="Большие перемены начинаются с маленьких шагов." />
+    <meta property="og:image" content="%BASE_URL%og-bloom.png" />
+    <meta property="og:image:alt" content="BLOOM. и цветок из ботанического журнала" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>BLOOM. — Личное пространство для задач</title>
+    <script>
+      try {
+        const theme = localStorage.getItem('bloom.theme.v1');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        /* The system theme remains available through CSS. */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

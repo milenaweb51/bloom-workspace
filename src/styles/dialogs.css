@@ -1,0 +1,148 @@
+.bloom-dialog {
+  width: min(calc(100% - 32px), 540px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 3.2vw, 31px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.bloom-dialog[open] {
+  animation: workspace-appear var(--duration) var(--ease);
+}
+.bloom-dialog::backdrop {
+  background: #101b14ab;
+}
+.bloom-dialog-header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.bloom-dialog-header h2 {
+  margin: 0;
+  color: var(--forest);
+  font: 500 clamp(2.1rem, 5vw, 3rem) / 0.98 var(--font-serif);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.bloom-dialog-close {
+  display: grid;
+  width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forest);
+}
+.bloom-dialog-close:hover,
+.dialog-action-secondary:hover {
+  background-color: var(--sage);
+}
+.bloom-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+}
+.dialog-action-primary,
+.dialog-action-secondary {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.dialog-action-primary {
+  border-color: var(--action-bg);
+  background: var(--action-bg);
+  color: var(--action-ink);
+}
+.dialog-action-primary:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--action-ink);
+}
+.dialog-action-primary:disabled {
+  opacity: 0.68;
+}
+.plant-preview-dialog {
+  width: min(calc(100% - 24px), 565px);
+}
+.archive-candidate {
+  display: grid;
+  grid-template-columns: minmax(85px, 36%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 3vw, 22px);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+.archive-candidate-illustration {
+  align-self: stretch;
+  border: 1px solid #536853;
+  border-radius: 3px;
+  background: #324735;
+}
+.archive-candidate-illustration > svg {
+  max-height: 142px;
+}
+.archive-candidate p,
+.archive-candidate time {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.archive-candidate .archive-candidate-number {
+  color: var(--accent-ink);
+  font: 0.68rem/1.35 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.archive-candidate .archive-candidate-species {
+  margin: 3px 0 4px;
+  color: var(--forest);
+  font: 500 clamp(1.8rem, 4vw, 2.5rem) / 1 var(--font-serif);
+}
+.archive-cycle-explanation {
+  margin: 15px 0 18px;
+  font-size: 0.91rem;
+}
+.archive-cycle-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+}
+.archive-cycle-form label span {
+  color: var(--muted);
+}
+.archive-cycle-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--canvas);
+}
+.archive-cycle-error {
+  margin-bottom: 0;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+@media (max-width: 420px) {
+  .bloom-dialog-actions {
+    flex-direction: column;
+  }
+}
