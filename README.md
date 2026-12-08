@@ -4,6 +4,8 @@
 
 BLOOM — личное рабочее пространство для задач и коллекция завершённых циклов. Выполненные задачи выращивают растение. Когда оно расцветёт, его можно сохранить вместе с историей цикла и вырастить следующий вид. Приложение работает локально в браузере.
 
+[Открыть BLOOM на Cloudflare Pages](https://bloom-workspace-2yk.pages.dev/)
+
 ![BLOOM. — список задач и ботанический журнал на стадии развития](docs/bloom-preview.png)
 
 ![Гербарий BLOOM. с тремя сохранёнными видами](docs/herbarium-preview.png)
@@ -101,7 +103,7 @@ npm run test:e2e
 | Build output directory | `dist`                      |
 | Node.js                | 24, задан в `.node-version` |
 
-После появления постоянного адреса укажите абсолютный HTTPS-адрес файла `og-bloom.png` в метатеге `og:image` в `index.html`. Это нужно для предпросмотра ссылки в социальных сетях.
+Опубликованная версия BLOOM подключена к ветке `main`. Cloudflare Pages автоматически собирает и развёртывает изменения после отправки коммитов в эту ветку.
 
 [Интеграция Cloudflare Pages с Git](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Параметры сборки](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 
